@@ -54,3 +54,12 @@ assert all(np.isfinite(float(v)) for v in metrics.values())
 payload = dict(metrics=metrics, options=options)
 (out / 'results.js').write_text('const results = ' + json.dumps(payload, allow_nan=False, default=float) + ';', encoding='utf8')
 print(metrics)
+
+# Serving artifact
+import joblib
+texts_all, labels_all = zip(*(item for rows in domains.values() for item in rows))
+model.fit(texts_all, labels_all)
+bundle = model
+example = dict(text="The service was excellent and the food was delicious.")
+joblib.dump(bundle, "model.joblib", compress=3)
+Path("sample.json").write_text(json.dumps(example, indent=2), encoding="utf8")
