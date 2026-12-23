@@ -1,0 +1,1 @@
+const results = {"metrics": {"amazon F1": 0.793, "imdb F1": 0.722, "yelp F1": 0.778}, "options": [["amazon", "793 / 1000 correct", "Macro F1 0.793 \u00b7 Majority baseline 0.333"], ["imdb", "726 / 1000 correct", "Macro F1 0.722 \u00b7 Majority baseline 0.333"], ["yelp", "778 / 1000 correct", "Macro F1 0.778 \u00b7 Majority baseline 0.333"]]};
